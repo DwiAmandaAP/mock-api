@@ -1,0 +1,310 @@
+{
+  "machines": [
+    {
+      "id": "M001",
+      "name": "CNC Milling Machine A1",
+      "location": "Production Floor 1",
+      "health": "healthy",
+      "risk": 15,
+      "lastReading": {
+        "temperature": 72.5,
+        "vibration": 2.8,
+        "current": 18.3,
+        "timestamp": "2025-11-18T09:18:56.500Z"
+      }
+    },
+    {
+      "id": "M002",
+      "name": "Hydraulic Press B2",
+      "location": "Production Floor 1",
+      "health": "warning",
+      "risk": 68,
+      "lastReading": {
+        "temperature": 85.2,
+        "vibration": 4.5,
+        "current": 22.1,
+        "timestamp": "2025-11-18T09:18:56.500Z"
+      }
+    },
+    {
+      "id": "M003",
+      "name": "Lathe Machine C3",
+      "location": "Production Floor 2",
+      "health": "healthy",
+      "risk": 22,
+      "lastReading": {
+        "temperature": 68.9,
+        "vibration": 3.1,
+        "current": 16.7,
+        "timestamp": "2025-11-18T09:18:56.500Z"
+      }
+    },
+    {
+      "id": "M004",
+      "name": "Robotic Welder D4",
+      "location": "Assembly Line 1",
+      "health": "critical",
+      "risk": 92,
+      "lastReading": {
+        "temperature": 98.4,
+        "vibration": 6.8,
+        "current": 28.5,
+        "timestamp": "2025-11-18T09:18:56.500Z"
+      }
+    },
+    {
+      "id": "M005",
+      "name": "Conveyor System E5",
+      "location": "Assembly Line 2",
+      "health": "healthy",
+      "risk": 12,
+      "lastReading": {
+        "temperature": 65.3,
+        "vibration": 2.2,
+        "current": 14.9,
+        "timestamp": "2025-11-18T09:18:56.500Z"
+      }
+    },
+    {
+      "id": "M006",
+      "name": "Injection Molder F6",
+      "location": "Production Floor 3",
+      "health": "warning",
+      "risk": 71,
+      "lastReading": {
+        "temperature": 88.7,
+        "vibration": 4.9,
+        "current": 24.3,
+        "timestamp": "2025-11-18T09:18:56.500Z"
+      }
+    }
+  ],
+  "tickets": [
+    {
+      "id": "T001",
+      "machine_id": "M004",
+      "machine_name": "Robotic Welder D4",
+      "title": "Critical bearing failure predicted",
+      "priority": "critical",
+      "status": "open",
+      "source": "agent",
+      "created_at": "2025-11-18T08:18:56.500Z",
+      "updated_at": "2025-11-18T08:18:56.500Z",
+      "description": "AI agent detected anomalous patterns indicating imminent bearing failure. Immediate inspection recommended."
+    },
+    {
+      "id": "T002",
+      "machine_id": "M002",
+      "machine_name": "Hydraulic Press B2",
+      "title": "Hydraulic system maintenance",
+      "priority": "medium",
+      "status": "in_progress",
+      "source": "manual",
+      "created_at": "2025-11-18T03:18:56.500Z",
+      "updated_at": "2025-11-18T07:18:56.500Z",
+      "description": "Scheduled maintenance for hydraulic system due to elevated vibration levels."
+    },
+    {
+      "id": "T003",
+      "machine_id": "M006",
+      "machine_name": "Injection Molder F6",
+      "title": "Temperature sensor calibration",
+      "priority": "low",
+      "status": "resolved",
+      "source": "manual",
+      "created_at": "2025-11-16T09:18:56.500Z",
+      "updated_at": "2025-11-17T09:18:56.500Z",
+      "description": "Routine calibration of temperature sensors completed."
+    }
+  ],
+  "anomalies": [
+    {
+      "machine_id": "M002",
+      "ts": "2025-11-18T07:18:56.500Z",
+      "score": 0.82,
+      "threshold": 0.75,
+      "model_version": "v2.3.1"
+    },
+    {
+      "machine_id": "M004",
+      "ts": "2025-11-18T08:18:56.500Z",
+      "score": 0.95,
+      "threshold": 0.75,
+      "model_version": "v2.3.1"
+    },
+    {
+      "machine_id": "M004",
+      "ts": "2025-11-18T08:48:56.500Z",
+      "score": 0.88,
+      "threshold": 0.75,
+      "model_version": "v2.3.1"
+    },
+    {
+      "machine_id": "M006",
+      "ts": "2025-11-18T06:18:56.500Z",
+      "score": 0.79,
+      "threshold": 0.75,
+      "model_version": "v2.3.1"
+    }
+  ],
+  "recommendations": [
+    {
+      "machine_id": "M002",
+      "ts": "2025-11-18T09:18:56.500Z",
+      "risk_level": "medium",
+      "action_text": "Schedule preventive maintenance for hydraulic system",
+      "reason": "Elevated vibration levels detected over the past 48 hours",
+      "horizon_days": 7
+    },
+    {
+      "machine_id": "M004",
+      "ts": "2025-11-18T09:18:56.500Z",
+      "risk_level": "critical",
+      "action_text": "Immediate inspection required - potential bearing failure",
+      "reason": "Anomalous temperature and vibration patterns indicate bearing degradation",
+      "horizon_days": 2
+    },
+    {
+      "machine_id": "M004",
+      "ts": "2025-11-18T07:18:56.500Z",
+      "risk_level": "critical",
+      "action_text": "Replace coolant system components",
+      "reason": "Cooling efficiency below 70% threshold",
+      "horizon_days": 3
+    },
+    {
+      "machine_id": "M006",
+      "ts": "2025-11-18T09:18:56.500Z",
+      "risk_level": "medium",
+      "action_text": "Inspect heating elements and temperature sensors",
+      "reason": "Temperature fluctuations exceed normal operating range",
+      "horizon_days": 5
+    }
+  ],
+  "maintenance": [
+    {
+      "id": "MH001",
+      "machine_id": "M001",
+      "date": "2025-11-03T09:18:56.500Z",
+      "type": "preventive",
+      "description": "Routine lubrication and belt tension adjustment",
+      "technician": "John Smith",
+      "duration_hours": 2,
+      "status": "completed"
+    },
+    {
+      "id": "MH002",
+      "machine_id": "M002",
+      "date": "2025-11-13T09:18:56.500Z",
+      "type": "corrective",
+      "description": "Hydraulic fluid leak repair",
+      "technician": "Sarah Johnson",
+      "duration_hours": 4,
+      "parts_replaced": [
+        "Hydraulic seal",
+        "O-ring"
+      ],
+      "status": "completed"
+    },
+    {
+      "id": "MH003",
+      "machine_id": "M002",
+      "date": "2025-11-20T09:18:56.500Z",
+      "type": "preventive",
+      "description": "Scheduled hydraulic system inspection",
+      "technician": "Mike Davis",
+      "duration_hours": 3,
+      "status": "scheduled"
+    },
+    {
+      "id": "MH004",
+      "machine_id": "M003",
+      "date": "2025-10-19T09:18:56.500Z",
+      "type": "preventive",
+      "description": "Chuck and spindle maintenance",
+      "technician": "John Smith",
+      "duration_hours": 3,
+      "status": "completed"
+    },
+    {
+      "id": "MH005",
+      "machine_id": "M004",
+      "date": "2025-11-16T09:18:56.500Z",
+      "type": "inspection",
+      "description": "Emergency inspection due to anomaly detection",
+      "technician": "Sarah Johnson",
+      "duration_hours": 1.5,
+      "status": "completed"
+    },
+    {
+      "id": "MH006",
+      "machine_id": "M004",
+      "date": "2025-11-19T09:18:56.500Z",
+      "type": "corrective",
+      "description": "Bearing replacement and cooling system repair",
+      "technician": "Mike Davis",
+      "duration_hours": 6,
+      "parts_replaced": [
+        "Main bearing",
+        "Coolant pump"
+      ],
+      "status": "scheduled"
+    },
+    {
+      "id": "MH007",
+      "machine_id": "M005",
+      "date": "2025-10-29T09:18:56.500Z",
+      "type": "preventive",
+      "description": "Belt tension and roller inspection",
+      "technician": "John Smith",
+      "duration_hours": 1,
+      "status": "completed"
+    },
+    {
+      "id": "MH008",
+      "machine_id": "M006",
+      "date": "2025-11-08T09:18:56.500Z",
+      "type": "preventive",
+      "description": "Temperature sensor calibration",
+      "technician": "Sarah Johnson",
+      "duration_hours": 2,
+      "status": "completed"
+    }
+  ],
+  "stats": {
+    "totalMachines": 6,
+    "activeAnomalies": 4,
+    "openTickets": 1,
+    "predictedFailures": 2
+  },
+  "readings": [
+    {
+      "machine_id": "M001",
+      "ts": "2025-11-17T09:18:56.500Z",
+      "temperature": 70.1,
+      "vibration": 2.5,
+      "current": 16.0
+    },
+    {
+      "machine_id": "M001",
+      "ts": "2025-11-17T09:23:56.500Z",
+      "temperature": 71.3,
+      "vibration": 2.6,
+      "current": 16.5
+    },
+    {
+      "machine_id": "M002",
+      "ts": "2025-11-17T09:18:56.500Z",
+      "temperature": 82.0,
+      "vibration": 4.1,
+      "current": 20.9
+    },
+    {
+      "machine_id": "M002",
+      "ts": "2025-11-17T09:23:56.500Z",
+      "temperature": 83.5,
+      "vibration": 4.4,
+      "current": 21.5
+    }
+  ]
+}
